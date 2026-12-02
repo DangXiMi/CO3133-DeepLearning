@@ -3,159 +3,1005 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Assignment 3 - CO3133 Group: G-03</title>
+    <title>Assignment 3 — Group G-03</title>
     <style>
+        :root {
+            --blue: #012169;
+            --blue-light: #0b3d91;
+            --text: #1d1d1f;
+            --muted: #57606a;
+            --line: #d8dee4;
+            --bg: #f6f8fa;
+            --card: #ffffff;
+        }
+
+        * { box-sizing: border-box; }
+
         body {
+            margin: 0;
             font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
             line-height: 1.6;
-            max-width: 960px;
+            color: var(--text);
+            background: var(--bg);
+        }
+
+        a { color: #0366d6; }
+
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 10;
+            background: var(--blue);
+            color: white;
+        }
+
+        .site-header .inner {
+            max-width: 1100px;
             margin: 0 auto;
-            padding: 2rem 1.5rem;
-            color: #1d1d1f;
-            background: #fafafa;
+            padding: 0.8rem 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
         }
-        h1, h2, h3 {
-            border-bottom: 1px solid #e1e4e8;
-            padding-bottom: 0.3rem;
-        }
-        .header-university {
-            text-align: center;
-            font-weight: 600;
-            font-size: 1.2rem;
-            margin-bottom: 1.8rem;
-            background: #012169;
+
+        .brand { font-weight: 700; letter-spacing: 0.02em; }
+
+        .nav { display: flex; gap: 0.5rem; flex-wrap: wrap; }
+
+        .nav a {
             color: white;
-            padding: 1.5rem 1rem;
-            border-radius: 8px;
-        }
-        .section {
-            background: white;
-            padding: 1.5rem 2rem;
-            margin: 1.8rem 0;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.08);
-        }
-        .badge-construction {
-            display: inline-block;
-            background: #d18600;
-            color: white;
-            padding: 0.2rem 1rem;
-            border-radius: 20px;
-            font-weight: 700;
-            font-size: 0.8rem;
-        }
-        .footer {
-            text-align: center;
-            color: #6a737d;
-            font-size: 0.9rem;
-            margin-top: 2rem;
-            border-top: 1px solid #e1e4e8;
-            padding-top: 1.5rem;
-        }
-        .back-link {
-            display: inline-block;
-            margin-bottom: 1rem;
-            background: #f0f2f5;
-            padding: 0.4rem 1.5rem;
-            border-radius: 20px;
             text-decoration: none;
-            color: #0366d6;
+            padding: 0.35rem 0.8rem;
+            border-radius: 999px;
+            font-size: 0.92rem;
             font-weight: 600;
         }
-        .back-link:hover {
-            background: #0366d6;
+
+        .nav a:hover { background: rgba(255,255,255,0.16); }
+
+        main {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem 3rem;
+        }
+
+        .hero {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 2rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.06);
+        }
+
+        .institution {
+            text-align: center;
+            font-size: 0.95rem;
+            font-weight: 650;
+            letter-spacing: 0.01em;
+            color: var(--blue);
+            margin: 0 0 1.4rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--line);
+        }
+
+        .institution span { display: block; font-weight: 400; color: var(--muted); font-size: 0.9rem; }
+
+        .hero h1 { margin: 0 0 0.5rem; font-size: 1.9rem; }
+        .hero .subtitle { color: var(--muted); margin: 0 0 0.9rem; }
+
+        .meta {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 0.7rem;
+            margin: 1.1rem 0 0.4rem;
+        }
+
+        .meta div {
+            background: #f6f8fa;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.6rem 0.8rem;
+            font-size: 0.92rem;
+        }
+
+        .meta strong {
+            display: block;
+            font-size: 0.78rem;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--muted);
+        }
+
+        .actions { display: flex; gap: 0.7rem; flex-wrap: wrap; margin-top: 1.2rem; align-items: center; }
+
+        .btn {
+            display: inline-block;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            border: 1px solid var(--line);
+            background: #f6f8fa;
+            color: #0366d6;
+            font-weight: 650;
+            text-decoration: none;
+        }
+
+        .btn:hover { background: #0366d6; color: white; border-color: #0366d6; }
+        .btn.primary { background: var(--blue); color: white; border-color: var(--blue); }
+        .btn.primary:hover { background: var(--blue-light); border-color: var(--blue-light); }
+
+        section { margin-top: 2rem; }
+
+        h2 { font-size: 1.35rem; margin: 0 0 0.8rem; }
+        h3 { font-size: 1.1rem; margin: 1.4rem 0 0.6rem; }
+
+        .section-note { color: var(--muted); margin: -0.4rem 0 1rem; }
+
+        .card {
+            background: var(--card);
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 1.4rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            margin-bottom: 1rem;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 1rem 0;
+            font-size: 0.9rem;
+            background: white;
+        }
+
+        th, td {
+            border: 1px solid var(--line);
+            padding: 0.45rem 0.6rem;
+            text-align: right;
+        }
+
+        th:first-child, td:first-child { text-align: left; }
+        th { background: #f0f2f5; }
+        tr:nth-child(even) td { background: #fafbfc; }
+
+        .methodology td:nth-child(2), .methodology td:nth-child(3), .methodology td:nth-child(4),
+        .methodology th:nth-child(2), .methodology th:nth-child(3), .methodology th:nth-child(4) {
+            text-align: left;
+        }
+
+        .best { font-weight: 700; background: #e6f4ea !important; }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 1.2rem;
+            margin: 1rem 0;
+        }
+
+        @media (max-width: 900px) {
+            .grid { grid-template-columns: 1fr; }
+        }
+
+        figure {
+            margin: 0;
+            background: #fafbfc;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 0.6rem;
+        }
+
+        figure img { width: 100%; height: auto; display: block; cursor: zoom-in; }
+
+        figcaption {
+            text-align: center;
+            font-size: 0.85rem;
+            color: var(--muted);
+            margin-top: 0.4rem;
+        }
+
+        pre {
+            background: #f6f8fa;
+            border: 1px solid var(--line);
+            border-radius: 8px;
+            padding: 1rem;
+            overflow-x: auto;
+            font-size: 0.9rem;
+        }
+
+        code {
+            background: #f0f2f5;
+            padding: 0.1rem 0.3rem;
+            border-radius: 4px;
+            font-size: 0.9em;
+        }
+
+        .note {
+            background: #fff8e5;
+            border-left: 4px solid #d18600;
+            padding: 0.8rem 1rem;
+            margin: 1rem 0;
+        }
+
+        .lightbox {
+            position: fixed;
+            inset: 0;
+            z-index: 100;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            background: rgba(0, 0, 0, 0.88);
+            cursor: zoom-out;
+        }
+
+        .lightbox.open { display: flex; }
+
+        .lightbox img {
+            max-width: 96vw;
+            max-height: 92vh;
+            width: auto;
+            height: auto;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.45);
+        }
+
+        .lightbox-close {
+            position: absolute;
+            top: 0.5rem;
+            right: 1.2rem;
             color: white;
+            font-size: 2.4rem;
+            line-height: 1;
+            cursor: pointer;
+        }
+
+        .footer {
+            border-top: 1px solid var(--line);
+            color: var(--muted);
+            text-align: center;
+            padding: 1.5rem;
+            font-size: 0.92rem;
+        }
+
+        .status {
+            display: inline-block;
+            font-size: 0.82rem;
+            font-weight: 700;
+            padding: 0.15rem 0.55rem;
+            border-radius: 999px;
+        }
+
+        .status.complete { background: #e6f4ea; color: #116329; }
+        .status.pending { background: #fff8e5; color: #9a6700; }
+
+        @media (max-width: 700px) {
+            .site-header .inner { justify-content: center; }
+            .hero h1 { font-size: 1.55rem; }
         }
     </style>
 </head>
 <body>
 
-    <div class="header-university">
-        Ho Chi Minh City University of Technology - VNU-HCM<br>
-        <span style="font-weight: 300; font-size: 1rem;">Faculty of Computer Science and Engineering</span>
+<header class="site-header">
+    <div class="inner">
+        <div class="brand">CO3133 · Assignment 3</div>
+        <nav class="nav">
+            <a href="../index.html">Home</a>
+            <a href="#data">Data</a>
+            <a href="#method">Method</a>
+            <a href="#results">Results</a>
+            <a href="#analysis">Analysis</a>
+            <a href="#reproducibility">Reproducibility</a>
+            <a href="#disclosure">AI Disclosure</a>
+        </nav>
     </div>
+</header>
 
-    <a href="../index.html" class="back-link">⬅ Back to Landing Page</a>
+<main>
 
-    <!-- SECTION 2.2: Assignment 3 Specifics -->
-    <div class="section">
-        <h1>📘 Assignment 3</h1>
-        
-        <p><strong>Assignment Title:</strong> Multimodal Deep Learning: Representation, Fusion, and Evaluation</p>
-        <p><strong>Course:</strong> CO3133 - Deep Learning and Its Applications (Semester 261)</p>
-        <p><strong>Instructor:</strong> Le Thanh Sach</p>
-        
-        <h3> Group Members</h3>
-        <ul>
-            <li>Nguyen Van An (2352013)</li>
-            <li>Vo Le Hai Dang (2352257)</li>
-            <li>Huynh Vuong Khang (2350011)</li>
-        </ul>
-    </div>
-
-    <div class="section">
-        <h3> Progress (updated 24 Nov 2026)</h3>
-        <p><strong>Milestones:</strong> M1 Dataset Proposal — submitted. M2 Draft — complete. M3 experiments — complete.
-            GMU ablation, missing-modality evaluation, actual joint multimodal fine-tuning, and error/support-conflict analysis.
-            Final report, slides, and video are pending.</p>
-        <ul>
-            <li><strong>Task track:</strong> Image-text classification</li>
-            <li><strong>Dataset:</strong> MM-IMDb — 23 classes, 25,959 pairs of movie posters and plot summaries.
-                Exact duplicates found in the EDA were removed with priority test > dev > train.
-                Final split: 15,553 train / 2,595 dev / 7,805 test.</li>
-            <li><strong>Models:</strong>
-                <ul>
-                    <li>Unimodal A: ResNet-18 and ResNet-50 on posters, fine-tuned.</li>
-                    <li>Unimodal B: DistilBERT and BERT-base on plot summaries, fine-tuned.</li>
-                    <li>Simple fusion: frozen image and text encoders, cached features, concatenation head.</li>
-                    <li>Improved fusion: Gated Multimodal Unit (GMU), with and without modality dropout.</li>
-                    <li>Joint fine-tuning: ResNet-50 and BERT unfrozen with encoder LR 1e-5 and GMU LR 1e-4.</li>
-                </ul>
-            </li>
-        </ul>
-
-        <p><strong>M2 results (deduplicated test split, seed 42):</strong></p>
-        <table>
-            <thead><tr><th>Model</th><th>Macro-F1</th><th>Micro-F1</th><th>Sample F1</th><th>Exact match</th></tr></thead>
-            <tbody>
-                <tr><td>Image-only ResNet-18</td><td>0.316</td><td>0.431</td><td>0.427</td><td>0.023</td></tr>
-                <tr><td>Text-only DistilBERT</td><td>0.568</td><td>0.644</td><td>0.646</td><td>0.172</td></tr>
-                <tr><td>Simple fusion</td><td><strong>0.582</strong></td><td>0.645</td><td>0.638</td><td>0.146</td></tr>
-            </tbody>
-        </table>
-
-        <p><strong>M3 results (deduplicated test split, seed 42):</strong></p>
-        <table>
-            <thead><tr><th>Model</th><th>Macro-F1</th><th>Micro-F1</th><th>Sample F1</th><th>Exact match</th></tr></thead>
-            <tbody>
-                <tr><td>Image-only ResNet-50</td><td>0.331</td><td>0.439</td><td>0.442</td><td>0.037</td></tr>
-                <tr><td>Text-only BERT</td><td>0.568</td><td>0.643</td><td>0.646</td><td>0.182</td></tr>
-                <tr><td>Simple fusion</td><td>0.582</td><td>0.642</td><td>0.640</td><td>0.153</td></tr>
-                <tr><td>GMU, no dropout</td><td>0.588</td><td>0.650</td><td>0.646</td><td>0.146</td></tr>
-                <tr><td>GMU + modality dropout</td><td>0.586</td><td>0.649</td><td>0.647</td><td>0.156</td></tr>
-            </tbody>
-        </table>
-
-        <p><strong>Ablation:</strong> GMU without dropout is slightly better than with dropout on macro-F1: 0.588 vs 0.586.
-            Missing-modality evaluation: image dropped 0.523 and text dropped 0.285 for GMU without dropout;
-            image dropped 0.540 and text dropped 0.287 for GMU with dropout. Text is the stronger modality.</p>
-        <p><strong>Actual joint fine-tuning:</strong> ResNet-50 and BERT unfrozen with encoder LR 1e-5 and GMU LR 1e-4, 3 epochs.
-            This reaches macro-F1 <strong>0.597</strong>, micro-F1 0.670, sample F1 0.672, and exact match <strong>0.177</strong>,
-            improving over the frozen GMU by <strong>+0.008 macro-F1</strong>.
-            Image dropped: 0.581; text dropped: 0.191.</p>
-        <p><strong>Support vs conflict vs text-only, GMU without dropout:</strong>
-            570 movies where GMU is correct and text-only is wrong, versus 847 where GMU is wrong and text-only is correct.
-            The result is better on average, not guaranteed on every movie.</p>
-        <p><strong>Links:</strong>
-            <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/PROPOSAL.md" target="_blank">Dataset Proposal</a> &nbsp;|&nbsp;
-            <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/notebooks/main.ipynb" target="_blank">M2 Notebook</a> &nbsp;|&nbsp;
-            <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/notebooks/m3.ipynb" target="_blank">M3 Notebook</a> &nbsp;|&nbsp;
-            <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/notebooks/finetune_gmu.ipynb" target="_blank">Joint Fine-tuning Notebook</a> &nbsp;|&nbsp;
-            <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/results/m3_finetune_gmu.csv" target="_blank">Fine-tune Results CSV</a> &nbsp;|&nbsp;
-            <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/results/m3_error_analysis.json" target="_blank">Error Analysis</a> &nbsp;|&nbsp;
-            <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/AI_USAGE.md" target="_blank">AI Usage Disclosure</a>
+    <section class="hero">
+        <p class="institution">
+            Ho Chi Minh City University of Technology (HCMUT), VNU-HCM
+            <span>Faculty of Computer Science and Engineering</span>
         </p>
-    </div>
+
+        <h1>Multimodal Deep Learning</h1>
+        <p class="subtitle">
+            Representation, Fusion, and Evaluation: poster–plot genre classification on MM-IMDb
+            with a Gated Multimodal Unit
+        </p>
+
+        <div class="meta">
+            <div><strong>Course</strong>CO3133 · Deep Learning and Its Applications</div>
+            <div><strong>Semester</strong>261</div>
+            <div><strong>Instructor</strong>Le Thanh Sach</div>
+            <div><strong>Group</strong>G-03 — Nguyen Van An (2352013), Vo Le Hai Dang (2352257), Huynh Vuong Khang (2350011)</div>
+            <div><strong>Task</strong>Multi-label image–text classification</div>
+            <div><strong>Dataset</strong>MM-IMDb — 23 genres, 25,959 poster–plot pairs</div>
+        </div>
+
+        <div class="actions">
+            <a class="btn primary" href="https://github.com/DangXiMi/CO3133-DeepLearning/tree/main/assignment3" target="_blank">Source Code</a>
+            <a class="btn" href="https://github.com/DangXiMi/CO3133-DeepLearning/tree/main/assignment3/results" target="_blank">Results</a>
+            <a class="btn" href="https://github.com/DangXiMi/CO3133-DeepLearning/tree/main/assignment3/checkpoints" target="_blank">Checkpoints</a>
+            <a class="btn" href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/docs/G03_Assignment3_Report.pdf" target="_blank">Report</a>
+            <a class="btn" href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/docs/G03_Assignment2_Presentation.pdf" target="_blank">Slides</a>
+            <a class="btn" href="https://youtu.be/x9-i4m7Gn8Y" target="_blank">Video</a>
+            <a class="btn" href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/notebooks/m3.ipynb" target="_blank">Main Notebook</a>
+            <a class="btn" href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/PROPOSAL.md" target="_blank">Dataset Proposal</a>
+        </div>
+    </section>
+
+    <section>
+        <h2>1. Problem Statement</h2>
+        <div class="card">
+            <p>
+                Genre tagging is what makes a film catalogue browsable, and it is still largely
+                manual. A genre belongs to the work rather than to any single artefact of it: the
+                poster carries marketing design such as palette, typography and star placement,
+                while the plot summary carries the narrative. Each is incomplete alone, and the
+                two can disagree, because a distributor may market a drama as a thriller.
+            </p>
+            <p>
+                We therefore ask two questions: <strong>how much</strong> does a second modality
+                add over the best single modality, and <strong>where</strong> in the label set does
+                that gain appear. The task is multi-label classification of one film into 23
+                genres from its poster and its plot summary, using both modalities from the same
+                film. We report macro-F1, micro-F1, sample-wise F1 and exact match, together with
+                parameter counts, training cost, modality-removal behaviour and per-class errors.
+            </p>
+        </div>
+    </section>
+
+    <section id="data">
+        <h2>2. Dataset and EDA</h2>
+        <div class="card">
+            <p>
+                <strong>Dataset:</strong> MM-IMDb, introduced with the gated multimodal unit
+                paper. Films were drawn from MovieLens 20M identifiers and their poster, plot and
+                genre metadata from IMDb. We download the paired data from the Hugging Face mirror
+                <code>pranavmr/MM-IMDb</code>, which exposes a single <code>train</code> split.
+                The dataset is not committed to the repository; the pipeline downloads
+                approximately 1.9&nbsp;GB into <code>data/mm-imdb/</code> on first use.
+            </p>
+            <p>
+                <strong>Scale and labels:</strong> 25,959 poster–plot pairs, each with one poster,
+                one plot summary and between 1 and 10 genres (mean 2.485). The 23-label vocabulary
+                is strongly imbalanced: <em>Drama</em> labels 13,967 films (53.80%) while
+                <em>Film-Noir</em> labels 338 (1.30%), a ratio of 41.3 to 1.
+            </p>
+            <p>
+                <strong>Pair quality:</strong> all 25,959 records were decoded. There are no
+                missing images, no corrupt images and no empty plot summaries, so the
+                missing-modality rate is 0% and structurally valid pairs are 25,959. Label
+                validation found no missing label lists, no out-of-vocabulary genre names and no
+                duplicated genres within a film.
+            </p>
+            <p>
+                <strong>Text and image properties:</strong> plot summaries average 106.2 words or
+                135.3 tokens, with median 116, 95th percentile 323 and maximum 1,999 tokens.
+                <strong>2,667 plots (10.3%) exceed the 256-token budget</strong> and are truncated
+                in every experiment. Every poster is RGB at a uniform 160×256 pixels
+                (aspect ratio 0.625), verified across all records.
+            </p>
+            <p>
+                <strong>Duplicate audit:</strong> posters and plots were hashed with SHA-256 for
+                exact matches, and checked with perceptual hashing plus TF-IDF bigram cosine
+                similarity for near matches.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Test</th>
+                        <th>Duplicate pairs</th>
+                        <th>Affected records</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Exact image (SHA-256)</td><td>121</td><td>151</td></tr>
+                    <tr><td>Exact text (SHA-256)</td><td>20</td><td>25</td></tr>
+                    <tr><td>Near image (pHash)</td><td>36</td><td>45</td></tr>
+                    <tr><td>Near text (TF-IDF cosine)</td><td>5</td><td>10</td></tr>
+                    <tr class="best"><td>Exact record (both)</td><td>6</td><td>12</td></tr>
+                    <tr><td>Near record (both)</td><td>0</td><td>0</td></tr>
+                </tbody>
+            </table>
+
+            <p>
+                Six exact record duplicates exist and were removed before training. Three of them
+                straddled the train/test or train/dev boundary and were genuine leakage channels.
+                No near-duplicate record pair was found. The full analysis, including the
+                distribution of genres, image resolutions and manual review of the duplicate
+                pairs, is in
+                <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/notebooks/mmimdb_eda.ipynb" target="_blank">mmimdb_eda.ipynb</a>.
+            </p>
+        </div>
+    </section>
+
+    <section id="method">
+        <h2>3. Methodology</h2>
+        <div class="card">
+            <table class="methodology">
+                <thead>
+                    <tr>
+                        <th>System</th>
+                        <th>Role</th>
+                        <th>Encoder(s) and fusion</th>
+                        <th>Parameters</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Image-only</td>
+                        <td>Unimodal baseline A</td>
+                        <td>ResNet-18, then ResNet-50; ImageNet weights, fully fine-tuned</td>
+                        <td>11.2 M / 23.6 M</td>
+                    </tr>
+                    <tr>
+                        <td>Text-only</td>
+                        <td>Unimodal baseline B</td>
+                        <td>DistilBERT, then BERT-base; fully fine-tuned, 256 tokens</td>
+                        <td>67.0 M / 109.5 M</td>
+                    </tr>
+                    <tr>
+                        <td>Simple fusion</td>
+                        <td>Simple fusion baseline</td>
+                        <td>Frozen pretrained encoders, cached features, concatenation head</td>
+                        <td>0.67 M / 1.45 M</td>
+                    </tr>
+                    <tr>
+                        <td>GMU</td>
+                        <td>Improved fusion</td>
+                        <td>Same frozen features, learned per-dimension gate (with and without modality dropout)</td>
+                        <td>2.90 M</td>
+                    </tr>
+                    <tr class="best">
+                        <td>Joint GMU</td>
+                        <td>End-to-end multimodal fine-tune</td>
+                        <td>ResNet-50 and BERT unfrozen, trained jointly with the GMU</td>
+                        <td>135.9 M</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                <strong>Encoders and representations:</strong> the poster is encoded by a
+                <code>torchvision</code> ResNet-18 or ResNet-50 into a pooled 512- or
+                2048-dimensional vector. The plot summary is encoded by DistilBERT or BERT-base
+                into a 768-dimensional representation, truncated at 256 tokens.
+            </p>
+            <p>
+                <strong>Simple fusion</strong> concatenates the two cached feature vectors and
+                trains a small head: linear to 512, ReLU, dropout 0.2, linear to 23 labels. Fusion
+                happens late, at feature level, with a fixed operation.
+            </p>
+            <p>
+                <strong>Gated Multimodal Unit:</strong> the GMU replaces concatenation with a gate
+                that decides, per hidden unit, how much of each branch to keep,
+                <code>h = tanh(W_i x_I) ⊙ σ(W_g [x_I; x_T]) + tanh(W_t x_T) ⊙ (1 − σ(W_g [x_I; x_T]))</code>,
+                followed by a linear classifier. Missing modalities are handled by zeroing one
+                branch, both during training (modality dropout, p = 0.2, independent per branch)
+                and at inference (forced removal).
+            </p>
+            <p>
+                <strong>Losses:</strong> every system minimises the per-label binary
+                cross-entropy on raw logits. The fused systems optimise that fused loss alone,
+                with no auxiliary per-modality term, which is the main reason for the
+                text-dependence reported in section 6.
+            </p>
+            <p>
+                <strong>Controlled factors:</strong> the split, seed, loss, threshold procedure and
+                checkpoint criterion are fixed in every experiment. The changed factors are the
+                modality, the encoder size, the fusion operation, the presence of modality
+                dropout, and whether the encoders are trained jointly with the fusion.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>4. Experimental Setup</h2>
+        <div class="card">
+            <ul>
+                <li><strong>Data split:</strong> 15,553 training, 2,595 validation and 7,805 test pairs (25,953 after removing six exact duplicate records).</li>
+                <li><strong>Splitting method:</strong> iterative multi-label stratification at 60/10/30, which preserves single-label frequencies and genre co-occurrence frequencies.</li>
+                <li><strong>Leakage prevention:</strong> duplicates resolved with priority test &gt; dev &gt; train, with the audit committed as <code>results/dedup_dropped_indices.csv</code>.</li>
+                <li><strong>Training seed:</strong> 42. A single seed per system, so no seed variance is estimated.</li>
+                <li><strong>Preprocessing:</strong> RandomResizedCrop(224, scale 0.8–1.0) and horizontal flip for training; resize 256 then centre crop 224 for evaluation; ImageNet normalisation. Text tokenised with the encoder's own uncased WordPiece tokeniser, dynamic padding, truncated at 256 tokens.</li>
+                <li><strong>Optimisers:</strong> AdamW for the fine-tuned encoders; Adam for the fusion heads.</li>
+                <li><strong>Learning rates:</strong> 3e-4 (image), 2e-5 (text), 1e-3 (fusion head and GMU); a joint fine-tune uses three groups at 1e-5 / 1e-5 / 1e-4.</li>
+                <li><strong>Epochs:</strong> 10 (image), 5 (text), 30 (fusion head and GMU), 3 (joint fine-tune). No scheduler and no early stopping.</li>
+                <li><strong>Batch size:</strong> 256 for image and fusion, 64 for text and the joint fine-tune.</li>
+                <li><strong>Mixed precision:</strong> CUDA autocast and gradient scaling enabled.</li>
+                <li><strong>Model selection:</strong> the checkpoint with the highest validation macro-F1 is restored, and 23 per-class thresholds are fitted on the validation split by a grid search from 0.05 to 0.95. The test split is evaluated once per run and never used for selection.</li>
+                <li><strong>Hardware:</strong> one NVIDIA A100 80&nbsp;GB GPU, eight dataloader workers.</li>
+                <li><strong>Software:</strong> Python 3.11.7, PyTorch 2.14.0, torchvision 0.29.0, Transformers 4.57.6, NumPy 2.4.6, scikit-learn 1.9.1, scikit-multilearn 0.2.0.</li>
+                <li><strong>Known limitation:</strong> the two dependency pin files are each incomplete, and the frozen split artifact is excluded from the repository by <code>.gitignore</code>. Section 7 states the consequences.</li>
+            </ul>
+        </div>
+    </section>
+
+    <section id="results">
+        <h2>5. Results</h2>
+        <div class="card">
+            <p>
+                Test-split results on the de-duplicated split, seed 42. Macro-F1 is the primary
+                metric, so a genre with 108 test films counts as much as one with 4,190.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Encoder(s)</th>
+                        <th>Macro-F1</th>
+                        <th>Micro-F1</th>
+                        <th>Sample-F1</th>
+                        <th>Exact match</th>
+                        <th>Params</th>
+                        <th>Train time</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Image-only</td><td>ResNet-18</td>
+                        <td>0.3160</td><td>0.4313</td><td>0.4271</td><td>0.0225</td>
+                        <td>11.2 M</td><td>355.2 s</td>
+                    </tr>
+                    <tr>
+                        <td>Image-only</td><td>ResNet-50</td>
+                        <td>0.3310</td><td>0.4385</td><td>0.4420</td><td>0.0373</td>
+                        <td>23.6 M</td><td>306.4 s</td>
+                    </tr>
+                    <tr>
+                        <td>Text-only</td><td>DistilBERT</td>
+                        <td>0.5678</td><td>0.6437</td><td>0.6462</td><td>0.1725</td>
+                        <td>67.0 M</td><td>80.0 s</td>
+                    </tr>
+                    <tr>
+                        <td>Text-only</td><td>BERT</td>
+                        <td>0.5682</td><td>0.6430</td><td>0.6460</td><td><strong>0.1819</strong></td>
+                        <td>109.5 M</td><td>169.7 s</td>
+                    </tr>
+                    <tr>
+                        <td>Simple fusion</td><td>ResNet-18 + DistilBERT</td>
+                        <td>0.5823</td><td>0.6450</td><td>0.6379</td><td>0.1455</td>
+                        <td>0.67 M</td><td>64.7 s</td>
+                    </tr>
+                    <tr>
+                        <td>Simple fusion</td><td>ResNet-50 + BERT</td>
+                        <td>0.5820</td><td>0.6416</td><td>0.6395</td><td>0.1526</td>
+                        <td>1.45 M</td><td>37.8 s</td>
+                    </tr>
+                    <tr>
+                        <td>GMU</td><td>ResNet-50 + BERT</td>
+                        <td>0.5882</td><td>0.6503</td><td>0.6455</td><td>0.1464</td>
+                        <td>2.90 M</td><td>37.8 s</td>
+                    </tr>
+                    <tr>
+                        <td>GMU + dropout</td><td>ResNet-50 + BERT</td>
+                        <td>0.5859</td><td>0.6493</td><td>0.6467</td><td>0.1562</td>
+                        <td>2.90 M</td><td>51.6 s</td>
+                    </tr>
+                    <tr class="best">
+                        <td>Joint GMU fine-tune</td><td>ResNet-50 + BERT</td>
+                        <td><strong>0.5965</strong></td><td><strong>0.6702</strong></td>
+                        <td><strong>0.6716</strong></td><td>0.1772</td>
+                        <td>135.9 M</td><td>199.7 s</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p>
+                Training time is the wall-clock sum of epoch times for the trained module and
+                excludes encoder feature extraction. Inference latency was not measured.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Key takeaway</h3>
+            <p>
+                The plot summary is the dominant modality, reaching <strong>0.5682</strong>
+                macro-F1 against <strong>0.3310</strong> for the poster alone — a 23.7-point gap
+                that no fusion design closes.
+            </p>
+            <p>
+                Fusion adds a real but modest amount. Macro-F1 rises
+                <strong>0.5682 → 0.5820</strong> from concatenating frozen features,
+                <strong>0.5882</strong> from a learned gate, and <strong>0.5965</strong> when both
+                encoders are fine-tuned jointly with the GMU. Over the best unimodal baseline the
+                joint model gains <strong>+0.028 macro-F1</strong>, <strong>+0.027 micro-F1</strong>
+                and <strong>+0.026 sample-F1</strong>, and loses <strong>0.005 exact match</strong>.
+            </p>
+            <p>
+                Fusion improves per-label decisions, not whole-set predictions. The gold set
+                averages 2.479 labels per film; text-only BERT predicts 2.688, the GMU 2.876 and
+                the image-only model 4.075. Fusion fires about 0.19 more labels per film than the
+                best unimodal model, which raises rare-class recall and macro-F1 while
+                occasionally adding a spurious label that destroys exact match. Exact match
+                therefore remains highest for text-only BERT at <strong>0.1819</strong>.
+            </p>
+            <p>
+                <strong>Encoder capacity is not the bottleneck.</strong> Swapping both encoders
+                for larger ones leaves frozen fusion essentially unchanged,
+                <strong>0.5823 → 0.5820</strong>, while trainable parameters more than double.
+                Unimodal gains from the same swap are +0.015 (image) and +0.0004 (text).
+            </p>
+            <p>
+                <strong>Cost of the last point of accuracy.</strong> Going from the 2.90 M frozen
+                GMU to the 135.9 M joint model multiplies the parameters by
+                <strong>47</strong> and the training time by <strong>5.3</strong>, for
+                <strong>+0.008 macro-F1</strong> and <strong>+0.031 exact match</strong>. The whole
+                reported set costs about 21.7 minutes of GPU time.
+            </p>
+        </div>
+
+        <h3>Training and loss behaviour</h3>
+        <p class="section-note">Click any figure to open it full-size.</p>
+        <div class="grid">
+            <figure>
+                <img src="results/curves/a3_training_curves.png"
+                     alt="Dev macro-F1 per epoch and training/dev loss trajectories">
+                <figcaption>
+                    (a) Dev macro-F1 per epoch for the five ResNet-50/BERT systems; stars mark the
+                    selected checkpoint. (b) Training and dev loss for the three systems: solid
+                    lines are training, dashed lines are dev.
+                </figcaption>
+            </figure>
+            <figure>
+                <img src="results/curves/a3_per_class_f1.png"
+                     alt="Per-class test F1 for three systems, sorted by test support">
+                <figcaption>
+                    Per-class test F1, sorted by test support. Fusion closes part of the image/text
+                    gap on low-support, visually coded genres.
+                </figcaption>
+            </figure>
+        </div>
+
+        <h3>Modality removal</h3>
+        <div class="card">
+            <p>
+                Forcing one branch to zero at test time gives the clearest measure of modality
+                reliance. Each cell reports macro-F1 / micro-F1 / exact match; the parenthesised
+                value is the macro-F1 change against the same model with both modalities.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Model</th>
+                        <th>Both modalities</th>
+                        <th>Image removed</th>
+                        <th>Text removed</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>GMU</td>
+                        <td>0.5882 / 0.6503 / 0.1464</td>
+                        <td>0.5226 / 0.6125 / 0.0958 (−0.066)</td>
+                        <td>0.2855 / 0.3207 / 0.0012 (−0.303)</td>
+                    </tr>
+                    <tr>
+                        <td>GMU + dropout</td>
+                        <td>0.5859 / 0.6493 / 0.1562</td>
+                        <td>0.5404 / 0.6288 / 0.1362 (−0.046)</td>
+                        <td>0.2873 / 0.4667 / 0.0728 (−0.299)</td>
+                    </tr>
+                    <tr class="best">
+                        <td>Joint GMU fine-tune</td>
+                        <td>0.5965 / 0.6702 / 0.1772</td>
+                        <td>0.5806 / 0.6528 / 0.1644 (−0.016)</td>
+                        <td>0.1907 / 0.4542 / 0.0638 (−0.406)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <div class="grid">
+                <figure>
+                    <img src="results/curves/a3_missing_modality.png"
+                         alt="Missing-modality robustness of the two frozen-encoder GMU variants">
+                    <figcaption>
+                        Missing-modality robustness of the two frozen-encoder GMU variants, on all
+                        three metrics. The macro-F1 panel conceals the effect the other two reveal.
+                    </figcaption>
+                </figure>
+            </div>
+        </div>
+    </section>
+
+    <section id="analysis">
+        <h2>6. Comparison and Discussion</h2>
+
+        <div class="card">
+            <h3>Modality interaction: support and conflict</h3>
+            <p>
+                Comparing each fusion model's whole-set prediction with text-only BERT over the
+                7,805 test films separates the movies where the poster supplies evidence the plot
+                does not from those where it breaks an otherwise correct answer.
+            </p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Fusion model</th>
+                        <th>Both correct</th>
+                        <th>Fusion only</th>
+                        <th>Text only</th>
+                        <th>Both wrong</th>
+                        <th>Net</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>Simple fusion</td><td>583</td><td>608</td><td>837</td><td>5,777</td><td>−229</td></tr>
+                    <tr><td>GMU</td><td>573</td><td>570</td><td>847</td><td>5,815</td><td>−277</td></tr>
+                    <tr><td>GMU + dropout</td><td>600</td><td>619</td><td>820</td><td>5,766</td><td>−201</td></tr>
+                </tbody>
+            </table>
+
+            <p>
+                The effect is large in absolute terms: each fusion model makes 570 to 619 correct
+                but different decisions, so roughly 8% of the test set is decided by which
+                modality the model follows. It is net negative on exact match, with about 1.4
+                films broken for each one rescued. The poster is informative, but as a 23-bit set
+                it is more often wrong than decisively right.
+            </p>
+            <p>
+                Removing the plot costs 0.30 to 0.41 macro-F1, while removing the poster costs
+                0.02 to 0.07. Without text the GMU collapses to 0.2855 macro-F1 and 0.0012 exact
+                match.
+            </p>
+            <p>
+                <strong>Joint fine-tuning increases text reliance.</strong> This is the opposite of
+                the intended effect. The joint model has the best image-removed score (0.5806) but
+                the worst text-removed score (0.1907 against 0.2855 for the frozen GMU), so its
+                dependence on text grew from −0.303 to −0.406. The likely reading is branch
+                co-adaptation: with both branches trained and text the easier gradient path, the
+                optimiser satisfies the loss through text while the image branch goes largely
+                unused. Modality dropout at p = 0.2 was not sufficient to prevent it.
+            </p>
+            <p>
+                <strong>Modality dropout's value is invisible in macro-F1.</strong> On macro-F1
+                alone it looks like a small regression (0.5882 → 0.5859 complete, 0.2855 → 0.2873
+                text-removed). On micro-F1 and exact match it is a clear win in both removal
+                conditions and on complete input: text-removed exact match goes 0.0012 → 0.0728,
+                text-removed micro-F1 goes 0.3207 → 0.4667, and complete-input exact match goes
+                0.1464 → 0.1562.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Error analysis</h3>
+            <p>
+                <strong>Fusion wins where the plot is uninformative.</strong> The largest per-class
+                gains over text-only BERT are <em>Short</em> (+0.237), <em>Animation</em> (+0.200),
+                <em>Film-Noir</em> (+0.147), <em>Comedy</em> (+0.049), <em>Family</em> (+0.038) and
+                <em>Musical</em> (+0.034). <em>Animation</em> is the only genre where the poster
+                model beats the text model (0.611 against 0.491), and the GMU turns that into
+                0.690. <em>Short</em> and <em>Film-Noir</em> are the two rarest classes and their
+                plots are often useless — one <em>Short</em> synopsis is the single word
+                “Director” — so the poster is the only evidence available.
+            </p>
+            <p>
+                <strong>Fusion loses a little where the plot decides.</strong> <em>Mystery</em>
+                (−0.056), <em>Music</em> (−0.049), <em>Western</em> (−0.045), <em>Crime</em>
+                (−0.037) and <em>Sport</em> (−0.026) all have strong text scores already, so the
+                poster can only add noise.
+            </p>
+            <p>
+                <strong>The image model fails on rare classes.</strong> Its per-class F1 correlates
+                with test support at r = 0.744, against 0.428 for text and 0.453 for the GMU. It
+                scores 0.127 on <em>Biography</em>, 0.117 on <em>Music</em> and 0.163 on
+                <em>Film-Noir</em>, so its behaviour is driven by class frequency more than by
+                visual content.
+            </p>
+            <p>
+                <strong>Confusions.</strong> Errors concentrate on <em>Drama</em> in every model,
+                and for the image model they are overwhelmingly false positives: 2,623 against
+                418 false negatives. Fusion corrects most of that, with the GMU at 1,504 and
+                concatenation at 1,553 — a 43% reduction. The same pattern appears on
+                <em>Romance</em>, where the image model produces 2,025 false positives against the
+                GMU's 1,131. Per-class and per-model error counts are in
+                <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/results/m3_error_analysis.json" target="_blank">m3_error_analysis.json</a>.
+            </p>
+        </div>
+
+        <div class="card">
+            <h3>Ablation study</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Configuration</th>
+                        <th>Macro-F1</th>
+                        <th>Δ</th>
+                        <th>Conclusion</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>A1</td><td>Text only (BERT)</td><td>0.5682</td><td>—</td><td>reference</td></tr>
+                    <tr><td>A2</td><td>+ image, fixed concatenation</td><td>0.5820</td><td>+0.0138</td><td>the modality helps</td></tr>
+                    <tr><td>A3</td><td>+ image, learned gate (GMU)</td><td>0.5882</td><td>+0.0062</td><td>the fusion operation matters</td></tr>
+                    <tr><td>A4</td><td>GMU + modality dropout</td><td>0.5859</td><td>−0.0023</td><td>small F1 cost, large robustness gain</td></tr>
+                    <tr><td>A5</td><td>GMU + jointly fine-tuned encoders</td><td>0.5965</td><td>+0.0083</td><td>frozen features are not the ceiling</td></tr>
+                    <tr><td>A6</td><td>GMU, image branch removed</td><td>0.5226</td><td>−0.0656</td><td>image contributes only 0.07</td></tr>
+                    <tr><td>A7</td><td>GMU, text branch removed</td><td>0.2855</td><td>−0.3027</td><td>text dominates</td></tr>
+                </tbody>
+            </table>
+            <p>
+                Δ is against the preceding row, except A5 to A7, which are measured against A3, the
+                frozen GMU without modality dropout. A6 and A7 are strongly asymmetric: removing
+                the poster costs 0.0656 macro-F1 while removing the plot costs 0.3027, so the text
+                branch carries most of the signal. A4 is the only row whose conclusion depends on
+                the metric, and the three-metric reading reverses the macro-F1-only reading.
+            </p>
+        </div>
+    </section>
+
+    <section>
+        <h2>7. Limitations and Conclusion</h2>
+        <div class="card">
+            <ul>
+                <li><strong>Data:</strong> one dataset and one task. IMDb genres are editorial labels with no documented verification, so a substantial part of the 0.60 ceiling is label noise. Ten percent of plots are truncated at 256 tokens. The hash audit found six duplicates that were leakage channels, so undetected near-duplicates below our thresholds should be assumed present.</li>
+                <li><strong>Method:</strong> one backbone family per modality; no auxiliary per-modality losses; no cross-attention or alignment-based fusion; no class-balanced or focal loss despite the 38.8:1 imbalance; no hyperparameter search. Modality dropout masks each branch independently, so 4% of training samples see nothing, and that choice was not ablated.</li>
+                <li><strong>Experiments:</strong> one seed for every system, so no seed variance can be estimated. Three seeds were feasible on this hardware, so this is a gap rather than an infeasibility, and it means differences of a few thousandths of macro-F1 cannot be attributed to the factor under test rather than to initialisation.</li>
+                <li><strong>Reproducibility:</strong> the split cannot be rebuilt from the repository, because the index cache is excluded and the splitting routine is not seeded at the call site; GPU model and software versions are not persisted in the result files. Both baseline and GMU notebooks write to the same checkpoint filename, so the committed fusion head is the ResNet-18 one.</li>
+                <li><strong>Generalisability:</strong> conclusions are specific to this 23-label taxonomy, to poster-scale images, to English summaries and to these two encoder families.</li>
+            </ul>
+            <p>
+                <strong>Answer.</strong> The plot summary is the dominant modality, reaching 0.5682
+                macro-F1 against 0.3310 for the poster. Fusion adds +0.014 from concatenating
+                frozen features, +0.020 from a learned gate, and +0.028 (0.5965) when both encoders
+                are fine-tuned jointly. The gain is not uniform: it is concentrated on low-support,
+                visually coded genres — up to +0.237 on <em>Short</em>, +0.200 on
+                <em>Animation</em> and +0.147 on <em>Film-Noir</em> — and it is slightly negative
+                on genres the plot already determines, by up to −0.056 on <em>Mystery</em>.
+                Because fusion raises per-label scores while occasionally adding a spurious label,
+                it does not improve exact match, where the plot-only baseline remains best at
+                0.1819. The practical statement is conditional: fuse the poster when per-label
+                metrics over a long-tailed genre vocabulary matter, and drop it when the whole
+                predicted set must be right.
+            </p>
+        </div>
+    </section>
+
+    <section id="reproducibility">
+        <h2>8. Reproducibility and Deliverables</h2>
+        <div class="card">
+            <ul>
+                <li><strong>Source code:</strong>
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/tree/main/assignment3/notebooks" target="_blank">notebooks/</a>,
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/tree/main/assignment3/src" target="_blank">src/</a>,
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/PROPOSAL.md" target="_blank">PROPOSAL.md</a>,
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/README.md" target="_blank">README.md</a>.
+                </li>
+                <li><strong>Checkpoints:</strong>
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/tree/main/assignment3/checkpoints" target="_blank">assignment3/checkpoints</a>
+                    — the fusion head and both GMU variants. Encoder and joint-fine-tune checkpoints exceed the repository file-size limit and are regenerated by the notebooks.
+                </li>
+                <li><strong>Results:</strong>
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/tree/main/assignment3/results" target="_blank">assignment3/results</a>
+                    — result JSON and CSV files per cohort, <code>m3_predictions.npz</code> with per-sample predictions and targets, the two duplicate-audit CSVs, and the figures in <code>results/curves/</code>.
+                </li>
+                <li><strong>Numerical audit:</strong>
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/src/verify_report_numbers.py" target="_blank">verify_report_numbers.py</a>
+                    re-checks the cross-file consistency of every result file and exits non-zero on any mismatch;
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/src/make_report_figures.py" target="_blank">make_report_figures.py</a>
+                    regenerates all figures from the committed result files only.
+                </li>
+                <li><strong>AI usage disclosure:</strong>
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/AI_USAGE.md" target="_blank">assignment3/AI_USAGE.md</a>
+                    (also summarised in section 9 and on the course landing page).
+                </li>
+                <li><strong>Report:</strong>
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/docs/G03_Assignment3_Report.pdf" target="_blank">G03_Assignment3_Report.pdf</a>
+                    (13 pages, in <code>assignment3/docs/</code>).
+                </li>
+                <li><strong>Presentation slides:</strong>
+                    <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/docs/G03_Assignment2_Presentation.pdf" target="_blank">G03_Assignment2_Presentation.pdf</a>
+                    (in <code>assignment3/docs/</code>).
+                </li>
+                <li><strong>Presentation video:</strong>
+                    <a href="https://youtu.be/x9-i4m7Gn8Y" target="_blank">youtu.be/x9-i4m7Gn8Y</a>.
+                </li>
+            </ul>
+
+            <h3>How to reproduce</h3>
+<pre>
+git clone https://github.com/DangXiMi/CO3133-DeepLearning.git
+cd CO3133-DeepLearning
+python -m venv .venv &amp;&amp; source .venv/bin/activate
+pip install -r requirements.txt
+pip install pandas imagehash tqdm jupyter
+pip install "transformers==4.57.6" "datasets==4.8.5" \
+            "huggingface_hub==0.36.2" "scikit-multilearn==0.2.0"
+
+# run from the repository root, in this order
+jupyter notebook assignment3/notebooks/main.ipynb           # baselines + simple fusion
+jupyter notebook assignment3/notebooks/mmimdb_eda.ipynb    # EDA and duplicate audit (optional)
+jupyter notebook assignment3/notebooks/m3.ipynb            # GMU, ablations, removal, errors
+jupyter notebook assignment3/notebooks/finetune_gmu.ipynb  # joint fine-tune
+
+python assignment3/src/make_report_figures.py              # figures
+python assignment3/src/verify_report_numbers.py            # numeric audit
+</pre>
+
+            <p>
+                The data are downloaded automatically on first use into <code>data/mm-imdb/</code>
+                (about 1.9&nbsp;GB). Two dependency pin files exist and neither is complete alone,
+                so both install steps above are required. A full rerun takes about 22 minutes on
+                one A100, excluding feature extraction.
+            </p>
+
+            <div class="note">
+                <strong>Note on reproducibility.</strong> The frozen split artifact lives in
+                <code>data/mm-imdb/splits.npz</code>, which <code>.gitignore</code> excludes, and
+                the splitting routine is not seeded where it is called. A fresh clone therefore
+                draws its own split: the ordering of the systems is what a rerun should reproduce,
+                and absolute scores will shift slightly.
+            </div>
+        </div>
+    </section>
+
+    <section id="disclosure">
+        <h2>9. AI Usage Disclosure</h2>
+        <div class="card">
+            <p>
+                AI tools were used as assistants under member supervision. The full log, with
+                affected files, prompt summaries and verification records for every entry, is in
+                <a href="https://github.com/DangXiMi/CO3133-DeepLearning/blob/main/assignment3/AI_USAGE.md" target="_blank">assignment3/AI_USAGE.md</a>;
+                a shared summary is on the <a href="../index.html">course landing page</a>.
+            </p>
+            <ul>
+                <li><strong>Tools:</strong> ChatGPT (GPT-6 Sol), ChatGPT Codex (GPT-6.2-Sol), opencode CLI (GLM-5.3), and a DeepSeek-based coding assistant used only for drafting the report document.</li>
+                <li><strong>Members:</strong> Huynh Vuong Khang — dataset proposal and exploratory analysis. Nguyen Van An — baselines, fusion models, joint fine-tuning, duplicate cleanup and reruns. The group reviewed the report together.</li>
+                <li><strong>Stages:</strong> dataset proposal (18 Oct 2026); unimodal baselines and simple fusion (22–23 Nov 2026); improved fusion, ablations and evaluation (23–24 Nov 2026); duplicate cleanup and reruns (24 Nov 2026); exploratory analysis (24 Nov 2026); report drafting after the final runs.</li>
+                <li><strong>Purposes:</strong> dataset research and proposal drafting; mechanical implementation of data loading, multi-label splitting, training helpers, threshold tuning and notebook scaffolding; the GMU forward pass, missing-modality evaluation and per-class analyses; the end-to-end wrapper and parameter-group optimisation; the duplicate audit and dedup policy; the exploratory checks including SHA-256, pHash and TF-IDF; and the prose and tables of the report.</li>
+                <li><strong>Verification:</strong> dataset facts were quoted from the dataset card, the original paper and the authors' repository before adoption. The group reviewed every generated code path, ran each notebook end to end, and ran a 256-example smoke test before each full run. Every number in this page is generated from the committed result files, the figures come from <code>make_report_figures.py</code>, and the cross-file consistency of the result files is machine-checked by <code>verify_report_numbers.py</code>.</li>
+                <li><strong>Responsible members:</strong> Nguyen Van An (methods and results); Huynh Vuong Khang (data and EDA); Vo Le Hai Dang (pages and this disclosure).</li>
+            </ul>
+        </div>
+    </section>
+
+</main>
+
+<footer class="footer">
+    CO3133 · Deep Learning and Its Applications · Semester 261 · Group G-03
+</footer>
+
+<div class="lightbox" id="lightbox" aria-hidden="true">
+    <span class="lightbox-close" id="lightbox-close" aria-label="Close">&times;</span>
+    <img id="lightbox-image" src="" alt="Expanded figure">
+</div>
+
+<script>
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImage = document.getElementById("lightbox-image");
+
+    document.querySelectorAll("figure img").forEach((image) => {
+        image.addEventListener("click", () => {
+            lightboxImage.src = image.src;
+            lightbox.classList.add("open");
+            lightbox.setAttribute("aria-hidden", "false");
+        });
+    });
+
+    function closeLightbox() {
+        lightbox.classList.remove("open");
+        lightbox.setAttribute("aria-hidden", "true");
+        lightboxImage.src = "";
+    }
+
+    lightbox.addEventListener("click", closeLightbox);
+    document.getElementById("lightbox-close").addEventListener("click", (event) => {
+        event.stopPropagation();
+        closeLightbox();
+    });
+    document.addEventListener("keydown", (event) => {
+        if (event.key === "Escape") closeLightbox();
+    });
+</script>
 
 </body>
 </html>
